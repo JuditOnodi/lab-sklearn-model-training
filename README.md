@@ -1,7 +1,5 @@
 # sklearn Model Training + Evaluation
 
-**Track:** Module 1 — ML & neural networks · **When:** Week 1, Day 4 · **Status:** Required
-
 This repository contains everything you need for this lab.
 
 ## Files

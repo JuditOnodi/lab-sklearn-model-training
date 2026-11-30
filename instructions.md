@@ -27,6 +27,18 @@ You're working as a machine learning intern at consulting company. Your team is 
 
 ---
 
+## Core path
+
+1. Load and inspect the dataset.
+2. Separate features and target.
+3. Split the data into training and test sets.
+4. Train the KNN model.
+5. Measure predictions with at least two metrics.
+6. Compare several values of `k`.
+7. Repeat the process with the customer churn dataset.
+
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must write, run, test, and explain your own code.
+
 ## Introduction
 
 Welcome to the sklearn Model Training and Evaluation lab! This lab is divided into two parts:
@@ -72,6 +84,9 @@ Your task is to build a model that can predict whether a new tumor sample is mal
 3. Explore the dataset structure
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 """
 Breast Cancer Prediction with KNN
@@ -113,6 +128,8 @@ print(f"Malignant (1): {(df['target'] == 1).sum()}")
 print(f"Benign (0): {(df['target'] == 0).sum()}")
 ```
 
+</details>
+
 Tip: if you are not using the NumPy library, this code will need to be adapted.
 
 **Expected outcome:** You should see 569 samples, 30 features, and a roughly balanced dataset (around 357 benign, 212 malignant).
@@ -131,6 +148,9 @@ Tip: if you are not using the NumPy library, this code will need to be adapted.
 3. Visualize the distribution of a few key features
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Basic statistics
 print("\n" + "="*50)
@@ -173,6 +193,8 @@ print("Saved visualization to 'feature_distributions.png'")
 plt.show()
 ```
 
+</details>
+
 **Expected outcome:** You should see that malignant tumors tend to have larger values for features like radius, perimeter, and area compared to benign tumors.
 
 **Checkpoint:** Verify that you can see the statistical summary and the visualization shows clear differences between benign and malignant samples.
@@ -189,6 +211,9 @@ plt.show()
 3. Verify the split
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Separate features and target
 X = df.drop('target', axis=1)  # All columns except 'target'
@@ -227,6 +252,8 @@ print(f"  Benign (0): {(y_test == 0).sum()} ({(y_test == 0).mean()*100:.1f}%)")
 print(f"  Malignant (1): {(y_test == 1).sum()} ({(y_test == 1).mean()*100:.1f}%)")
 ```
 
+</details>
+
 **Expected outcome:** You should have approximately 455 training samples and 114 test samples, with similar class distributions in both sets.
 
 **Checkpoint:** Verify that your train/test split maintains similar proportions of benign and malignant cases in both sets.
@@ -243,6 +270,9 @@ print(f"  Malignant (1): {(y_test == 1).sum()} ({(y_test == 1).mean()*100:.1f}%)
 3. Understand what KNN does
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Create KNN classifier
 # n_neighbors=5 means the model will look at the 5 nearest neighbors to make a prediction
@@ -254,6 +284,8 @@ print("KNN classifier trained successfully!")
 print(f"Number of neighbors (k): {knn.n_neighbors}")
 
 ```
+
+</details>
 
 **Explanation:**
 KNN (K-Nearest Neighbors) is a simple but effective classification algorithm. When making a prediction for a new sample, it:
@@ -277,6 +309,9 @@ KNN (K-Nearest Neighbors) is a simple but effective classification algorithm. Wh
 3. Look at a few examples
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 y_train_pred = knn.predict(X_train)
 y_test_pred = knn.predict(X_test)
@@ -285,6 +320,8 @@ print(f"\nTraining predictions: {len(y_train_pred)}")
 print(f"Test predictions: {len(y_test_pred)}")
 
 ```
+
+</details>
 
 **Expected outcome:** You should see predictions for each test sample, and most should be correct.
 
@@ -303,6 +340,9 @@ print(f"Test predictions: {len(y_test_pred)}")
 4. Interpret the results
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 
 # Calculate metrics
@@ -329,6 +369,8 @@ print(classification_report(y_test, y_test_pred, target_names=cancer_data.target
 
 ```
 
+</details>
+
 **Expected outcome:** You should achieve accuracy around 90-95%. The confusion matrix shows where the model makes mistakes.
 
 **Checkpoint:** Verify that all metrics are calculated correctly and you understand what each metric means:
@@ -349,6 +391,9 @@ print(classification_report(y_test, y_test_pred, target_names=cancer_data.target
 4. Choose the best K
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Experiment with different K values
 print("\n" + "="*50)
@@ -399,6 +444,8 @@ plt.savefig('knn_k_comparison.png', dpi=150, bbox_inches='tight')
 print("\nSaved visualization to 'knn_k_comparison.png'")
 plt.show()
 ```
+
+</details>
 
 **Expected outcome:** You should see that different K values give different performance. Usually, K=5 or K=7 works well, but it depends on the data.
 
@@ -528,45 +575,10 @@ Create a Python script `churn_prediction.py` that includes:
 
 ## Submission Guidelines
 
-### What to Submit
+Submit one `lab_proof.md` with the code or workflow export, one run or query with its input, the evidence it produced, the final output, and one failure or limitation you hit.
 
-**Part 1 (Guided Exercise):**
-- [ ] Your complete `breast_cancer_prediction.py` file
-- [ ] Screenshots or output showing:
-  - Dataset exploration
-  - Model training
-  - Evaluation metrics
-  - K value comparison results
-
-**Part 2 (Unguided Exercise):**
-- [ ] Your complete `churn_prediction.py` file
-- [ ] Screenshots or output showing:
-  - Data exploration and preprocessing
-  - Model training and evaluation
-  - Comparison of different K values
-- [ ] A brief report (1-2 pages) including:
-  - Summary of your approach
-  - Model performance metrics
-  - Key findings about customer churn
-  - Business recommendations
-  - Limitations and future improvements
-
-### How to Submit
-
-**Upload your work:**
-1. **For code files:** Upload both Python files
-2. **For screenshots:** Upload PNG or JPG images
-3. **For reports:** Upload PDF or text file
-
-**Important notes:**
-- Make sure all code runs without errors
-- Include comments explaining your approach
-- Document any challenges you faced
-- Show your thought process in the code comments
-
-**Due date:** Check with your instructor for the specific due date.
-
----
+- Make `lab_proof.md` the entry point for the reviewer.
+- Keep supporting files next to it and link them from `lab_proof.md`.
 
 ## Troubleshooting
 
@@ -703,3 +715,38 @@ These skills form the foundation for more advanced machine learning and AI appli
 ---
 
 *Good luck with your machine learning journey! Remember to experiment, document your findings, and don't hesitate to ask questions when you get stuck.*
+
+## Progressive tips and templates
+
+Use this section after you try the core path.
+
+### Tip 1: Preserve the test set
+
+Do not use test data to choose the model or tune `k`.
+
+### Tip 2: Record evidence for every experiment
+
+Write down the value of `k`, the metric values, and the conclusion.
+
+
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.
